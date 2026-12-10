@@ -137,7 +137,8 @@ here), and no accuracy claim is made for any mixture.
 ## 3. Installation
 
 ```bash
-pip install torch torchvision einops scipy pyyaml pillow accelerate wandb pytest pandas pyarrow     # DEIM needs no CUDA extension
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   # pick the CUDA build for your GPU (Blackwell needs cu128)
+pip install -r requirements-motip2.txt                                                   # DEIM needs no CUDA extension; wandb/pandas/pyarrow are optional
 # only for the ORIGINAL MOTIP baseline (Deformable DETR): compile its CUDA op
 (cd models/ops && sh make.sh)
 ```

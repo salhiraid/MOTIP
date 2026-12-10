@@ -1,0 +1,24 @@
+# MOTIP2 / DEIM dependencies (everything except PyTorch itself).
+# Install PyTorch first, matching your GPU, e.g. RTX Ada / Blackwell on Windows or Linux:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# then:  pip install -r requirements-motip2.txt
+numpy
+pillow
+scipy
+pyyaml
+einops
+accelerate
+tqdm
+matplotlib          # tools/tools.py (imported by some tests/tools)
+pytest
+
+# ONNX export / onnxruntime checks (tools/export_onnx.py, tests/test_export_onnx.py)
+onnx
+onnxscript
+onnxruntime
+
+# optional ----------------------------------------------------------------------------------------------
+# wandb                  # only with USE_WANDB=True
+# pandas pyarrow         # Waymo / Argoverse 2 converters
+# opencv-python          # tools/gen_crowdhuman_gts.py
+# nuscenes-devkit        # official nuScenes train/val scene lists in the nuScenes converter

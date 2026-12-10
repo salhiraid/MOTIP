@@ -4,7 +4,10 @@ import os
 import json
 import argparse
 import yaml
-import wandb
+try:                                    # wandb is optional: only needed with USE_WANDB=True
+    import wandb
+except ImportError:                     # pragma: no cover
+    wandb = None
 
 from tqdm import tqdm
 from typing import Any
@@ -62,6 +65,8 @@ class Logger:
         if is_main_process():
             os.makedirs(self.logdir, exist_ok=True)
             if use_wandb:       # init wandb
+                if wandb is None:
+                    raise ImportError("USE_WANDB=True needs the `wandb` package: pip install wandb")
                 assert config is not None, "Please set the config for the experiment."
                 assert exp_owner is not None, "Please set the owner of the experiment."
                 assert exp_project is not None, "Please set the project of the experiment."
