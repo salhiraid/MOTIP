@@ -118,6 +118,10 @@ def submit_and_evaluate(config: dict):
     return
 
 
+def _first_item(x):
+    return x[0]
+
+
 def submit_and_evaluate_one_model(
         is_evaluate: bool,
         accelerator: Accelerator,
@@ -202,7 +206,7 @@ def submit_and_evaluate_one_model(
             shuffle=False,
             num_workers=4,
             pin_memory=True,
-            collate_fn=lambda x: x[0],
+            collate_fn=_first_item,       # module-level (picklable): DataLoader workers on Windows use spawn
         )
         # sequence_loader = accelerator.prepare(sequence_loader)
         sequence_wh = sequence_dataset.seq_hw()
